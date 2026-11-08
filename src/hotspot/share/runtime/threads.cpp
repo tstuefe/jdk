@@ -52,6 +52,7 @@
 #include "logging/logAsyncWriter.hpp"
 #include "logging/logConfiguration.hpp"
 #include "memory/allocation.inline.hpp"
+#include "memory/arena/arenaMemoryManager.hpp"
 #include "memory/iterator.hpp"
 #include "memory/oopFactory.hpp"
 #include "memory/resourceArea.hpp"
@@ -594,6 +595,11 @@ jint Threads::create_vm(JavaVMInitArgs* args, bool* canTryAgain) {
   main_thread->set_active_handles(JNIHandleBlock::allocate_block());
   MACOS_AARCH64_ONLY(main_thread->init_wx());
 
+  // Arm the new arena system
+  if (UseNewArenas) {
+    ArenaMemoryManager::instance().initialize();
+  }
+
   // Set the _monitor_owner_id now since we will run Java code before the Thread instance
   // is even created. The same value will be assigned to the Thread instance on init.
   const int64_t main_thread_tid = ThreadIdentifier::next();
@@ -760,8 +766,6 @@ jint Threads::create_vm(JavaVMInitArgs* args, bool* canTryAgain) {
   if (!EagerXrunInit) {
     JvmtiAgentList::load_xrun_agents();
   }
-
-  Arena::start_chunk_pool_cleaner_task();
 
   // Start the service thread
   // The service thread enqueues JVMTI deferred events and does various hashtable
