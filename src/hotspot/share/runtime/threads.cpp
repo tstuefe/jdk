@@ -896,6 +896,9 @@ jint Threads::create_vm(JavaVMInitArgs* args, bool* canTryAgain) {
   // Finish materializing AOT objects
   AOTHeap::finish_materialize_objects();
 
+  // Start Arena Ticker Thread
+  ArenaMemoryManager::instance().start_ticker();
+
   create_vm_timer.end();
 #ifdef ASSERT
   _vm_complete = true;
