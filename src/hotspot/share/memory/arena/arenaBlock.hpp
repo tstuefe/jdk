@@ -135,7 +135,7 @@ struct ArenaBlockHelpers : public AllStatic {
     szclass_512K,
     szclass_1M
   };
-  STATIC_ASSERT((constexpr_exact_log2(max_standard_block_size) + 1) ==
+  static_assert((constexpr_exact_log2(max_standard_block_size) + 1) ==
                 (sizeof(log2_block_size_to_size_class_table) / sizeof(log2_block_size_to_size_class_table[0])));
 
   // Returns the size class for a given valid standard block size (one of 256, K, 32K, 64K ...).

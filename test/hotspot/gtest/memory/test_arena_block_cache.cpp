@@ -417,7 +417,7 @@ namespace {
       // Test bulk deallocate without overflow
       constexpr int N = test_overflow ?
                           ArenaBlockCache::max_blocks_for_bulk_deallocate : cachesize;
-      STATIC_ASSERT(!test_overflow || N > cachesize);
+      static_assert(!test_overflow || N > cachesize);
       const_blockptr_t arr[N];
       switch(mode) {
         case 0:

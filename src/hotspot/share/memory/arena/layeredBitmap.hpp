@@ -465,7 +465,7 @@ public:
   void set_bit(IndexType idx) {
     verify_external_index_excl(idx);
     const IndexType segidx = idx >> _log2_bits_per_segment;
-    STATIC_ASSERT(_log2_bits_per_segment == LogBitsPerWord);
+    static_assert(_log2_bits_per_segment == LogBitsPerWord);
     WordType* const p = master_bitmap_storage() + segidx;
     const WordType w1 = *p;
     const WordType w2 = w1 | nth_bit<WordType>(idx % BitsPerWord);
@@ -486,7 +486,7 @@ public:
   void clear_bit(IndexType idx) {
     verify_external_index_excl(idx);
     const IndexType segidx = idx >> _log2_bits_per_segment;
-    STATIC_ASSERT(_log2_bits_per_segment == LogBitsPerWord);
+    static_assert(_log2_bits_per_segment == LogBitsPerWord);
     WordType* const p = master_bitmap_storage() + segidx;
     const WordType w1 = *p;
     const WordType w2 = w1 & ~nth_bit<WordType>(idx % BitsPerWord);

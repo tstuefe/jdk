@@ -215,7 +215,7 @@ namespace {
       // Lets limit total size needed for this test
       constexpr size_t mem_cap = 128 * M;
       constexpr unsigned num_blocks = MIN2(500u, (unsigned)(mem_cap / size));
-      STATIC_ASSERT(num_blocks > 0u);
+      static_assert(num_blocks > 0u);
       for (unsigned i = 0; i < num_blocks; i++) {
         const Chunk* const c = allocate_chunk_and_test(size);
         ASSERT_NE(c, nullptr);

@@ -72,8 +72,8 @@ namespace {
         ASSERT_LE(_holder.num_cpus(), _max_cpus);
         ASSERT_LE(_holder.num_cpus(), (unsigned)os::processor_count());
       }
-      STATIC_ASSERT(sizeof(ArenaPerCoreDataHolder::Data) % DEFAULT_PADDING_SIZE == 0);
-      STATIC_ASSERT(alignof(ArenaPerCoreDataHolder::Data) == DEFAULT_PADDING_SIZE);
+      static_assert(sizeof(ArenaPerCoreDataHolder::Data) % DEFAULT_PADDING_SIZE == 0);
+      static_assert(alignof(ArenaPerCoreDataHolder::Data) == DEFAULT_PADDING_SIZE);
       const ArenaPerCoreDataHolder::Data* const d = _holder.get_current_core_data();
       ASSERT_TRUE(is_aligned(d, DEFAULT_PADDING_SIZE));
       DEBUG_ONLY(verify();)

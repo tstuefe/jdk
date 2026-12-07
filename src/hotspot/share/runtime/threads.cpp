@@ -496,9 +496,6 @@ jint Threads::create_vm(JavaVMInitArgs* args, bool* canTryAgain) {
   // loading resources from jar/zip files.
   ZipLibrary::initialize_loader_lock();
 
-  // Initialize memory pools
-  Arena::initialize_chunk_pool();
-
   MACOS_AARCH64_ONLY(os::current_thread_enable_wx(WXWrite));
 
   // Record VM creation timing statistics

@@ -170,7 +170,7 @@ void ArenaSlab::ensure_committed(IndexType block_index) {
   if (new_commit_boundary > _commit_boundary) {
     const unsigned granules_to_commit_min = checked_cast<unsigned>(new_commit_boundary - _commit_boundary);
     const size_t bytes_to_commit_min = granules_to_commit_min * granule_size();
-    STATIC_ASSERT(is_power_of_2(commit_granularity)); // no hard reason, but it keeps calculation simple
+    static_assert(is_power_of_2(commit_granularity)); // no hard reason, but it keeps calculation simple
     assert(commit_granularity >= granule_size(), "Sanity");
     assert(is_aligned(commit_granularity,
       MAX2(granule_size(), os::vm_allocation_granularity())), "Sanity");

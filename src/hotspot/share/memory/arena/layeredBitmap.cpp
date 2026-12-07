@@ -58,5 +58,5 @@ LayeredBitmap::LayeredBitmap(ArenaMetadataHeap* heap, unsigned num_bits) :
 {
   assert(num_bits <= _max_num_bits, "Sanity");
   assert(num_bits > 0, "Sanity");
-  STATIC_ASSERT(BitsPerWord == _num_bits_per_segment);
+  static_assert(BitsPerWord == _num_bits_per_segment);
 }
